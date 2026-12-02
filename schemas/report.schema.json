@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TracePack IR Report",
+  "type": "object",
+  "required": ["schema_version", "case_id", "generated_at_utc", "tool", "scope", "executive_summary", "findings", "limitations"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "case_id": {"type": "string"},
+    "generated_at_utc": {"type": "string"},
+    "tool": {"type": "object"},
+    "scope": {"type": "object"},
+    "executive_summary": {"type": "object"},
+    "attack_story": {"type": "object"},
+    "assessment": {
+      "type": "object",
+      "properties": {
+        "confirmed": {"type": "array", "items": {"type": "string"}},
+        "likely": {"type": "array", "items": {"type": "string"}},
+        "unknown": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "findings": {"type": "array"},
+    "timeline_excerpt": {"type": "array"},
+    "customer_exposure": {
+      "type": "object",
+      "properties": {
+        "summary": {"type": "object"},
+        "rows": {"type": "array"}
+      }
+    },
+    "ioc_summary": {"type": "object"},
+    "recommended_actions": {"type": "object"},
+    "limitations": {"type": "array"},
+    "chain_of_custody_ref": {"type": "string"}
+  }
+}

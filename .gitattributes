@@ -1,0 +1,13 @@
+# Everything is LF in the repository and in checkouts...
+* text=auto eol=lf
+
+# ...except files Windows runs directly, which need CRLF.
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Fixture manifests hash exact bytes: never convert line endings here.
+tests/fixtures/** -text
+
+*.png binary
+*.zip binary

@@ -1,0 +1,11 @@
+{
+  "run_keys": [],
+  "startup_folders": [
+    {
+      "modified_utc": "2026-04-28T04:44:35Z",
+      "name": "invoice_update.lnk",
+      "path": "C:\\Users\\alice\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\invoice_update.lnk",
+      "target": "C:\\Users\\alice\\AppData\\Roaming\\Microsoft\\Windows\\svchost.exe"
+    }
+  ]
+}

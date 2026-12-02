@@ -1,0 +1,13 @@
+{
+  "engine_version": "synthetic",
+  "real_time_protection_enabled": true,
+  "threat_history": [
+    {
+      "action": "Detected only in synthetic evidence",
+      "path": "C:\\Users\\alice\\Downloads\\invoice.pdf.exe",
+      "sha256": "7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f",
+      "threat_name": "Trojan:Win32/Synthetic.TracePack.Demo",
+      "timestamp_utc": "2026-04-28T04:46:00Z"
+    }
+  ]
+}

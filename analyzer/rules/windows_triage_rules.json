@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.0",
+  "rules": [
+    {
+      "id": "WIN-PHISH-001",
+      "name": "Suspicious child process launched from user or email context",
+      "description": "Office, browser, PDF reader, or downloaded executable launched a script interpreter.",
+      "severity": "high",
+      "confidence_base": "medium",
+      "category": "initial_access",
+      "mitre_attack": ["T1566.001", "T1204", "T1059"],
+      "logic": {
+        "all": [
+          {"field": "category", "equals": "process_execution"},
+          {"field": "parent_process", "regex": "(?i)(outlook|winword|excel|powerpnt|acrord32|chrome|msedge|firefox|invoice|pdf|doc|xls|viewer)"},
+          {"field": "process", "regex": "(?i)(powershell|pwsh|cmd|wscript|cscript|mshta|rundll32|regsvr32|bitsadmin|certutil)\\.exe$"}
+        ]
+      },
+      "evidence_limit": 10,
+      "claim": "A suspicious parent-child process chain was observed on {host}.",
+      "recommended_action": "Preserve the host evidence, verify whether the parent executable was user-downloaded, and search other hosts for the same file hash and command pattern."
+    },
+    {
+      "id": "WIN-PS-ENCODED",
+      "name": "PowerShell encoded command",
+      "severity": "high",
+      "confidence_base": "high",
+      "category": "execution",
+      "mitre_attack": ["T1059.001"],
+      "logic": {
+        "all": [
+          {"field": "category", "equals": "process_execution"},
+          {"field": "process", "regex": "(?i)(powershell|pwsh)\\.exe$"},
+          {"field": "command_line_redacted", "regex": "(?i)(encodedcommand|\\s-enc\\s|\\s/enc\\s)"}
+        ]
+      },
+      "claim": "Encoded PowerShell execution was observed on {host}.",
+      "recommended_action": "Review the decoded command only in a controlled forensic workflow if authorized; do not execute it."
+    },
+    {
+      "id": "WIN-PS-DOWNLOAD-ARGS",
+      "name": "PowerShell download or transfer arguments",
+      "severity": "high",
+      "confidence_base": "medium",
+      "category": "execution",
+      "mitre_attack": ["T1059.001", "T1105"],
+      "logic": {
+        "all": [
+          {"field": "category", "equals": "process_execution"},
+          {"field": "process", "regex": "(?i)(powershell|pwsh)\\.exe$"},
+          {"field": "command_line_redacted", "regex": "(?i)(invoke-webrequest|downloadstring|start-bitstransfer|\\biwr\\b|\\bcurl\\b|\\bwget\\b|certutil\\s+(-urlcache|-decode)|bitsadmin)"}
+        ]
+      },
+      "claim": "PowerShell transfer-oriented command arguments were observed on {host}.",
+      "recommended_action": "Review the destination and parent process using local logs; do not fetch or execute referenced remote content."
+    },
+    {
+      "id": "WIN-EXEC-USERPATH",
+      "name": "Executable or script observed in user-writable path",
+      "severity": "medium",
+      "confidence_base": "medium",
+      "category": "execution",
+      "mitre_attack": ["T1204", "T1059"],
+      "logic": {
+        "all": [
+          {"field": "category", "equals": "process_execution"},
+          {"field": "path", "path_user_writable": true}
+        ]
+      },
+      "claim": "A process execution path under a user-writable location was observed on {host}.",
+      "recommended_action": "Confirm whether the file was expected and compare hash/path indicators across other systems."
+    },
+    {
+      "id": "WIN-TASK-USERPATH",
+      "name": "Scheduled task points to a user-writable path",
+      "severity": "high",
+      "confidence_base": "medium",
+      "category": "persistence",
+      "mitre_attack": ["T1053"],
+      "logic": {
+        "all": [
+          {"field": "category", "equals": "scheduled_task"},
+          {"field": "command_line_redacted", "path_user_writable": true}
+        ]
+      },
+      "claim": "A scheduled task referencing a user-writable path was observed on {host}.",
+      "recommended_action": "Have an authorized responder review the task configuration and preserve the task XML before any administrative changes."
+    },
+    {
+      "id": "WIN-SVC-USERPATH",
+      "name": "Service binary path under user-writable location",
+      "severity": "high",
+      "confidence_base": "medium",
+      "category": "persistence",
+      "mitre_attack": ["T1543.003"],
+      "logic": {
+        "all": [
+          {"field": "category", "equals": "service_persistence"},
+          {"field": "path", "path_user_writable": true}
+        ]
+      },
+      "claim": "A Windows service references a user-writable binary path on {host}.",
+      "recommended_action": "Preserve service metadata and compare the referenced binary hash against collected file observations."
+    },
+    {
+      "id": "WIN-RUNKEY-USERPATH",
+      "name": "Registry Run or RunOnce persistence under user-writable path",
+      "severity": "high",
+      "confidence_base": "medium",
+      "category": "persistence",
+      "mitre_attack": ["T1547.001"],
+      "logic": {
+        "all": [
+          {"field": "category", "equals": "registry_persistence"},
+          {"field": "path", "path_user_writable": true}
+        ]
+      },
+      "claim": "Registry Run/RunOnce persistence referencing a user-writable path was observed on {host}.",
+      "recommended_action": "Preserve the registry key details and review whether the referenced file was executed."
+    },
+    {
+      "id": "WIN-STARTUP-ITEM",
+      "name": "Startup folder executable or shortcut",
+      "severity": "high",
+      "confidence_base": "medium",
+      "category": "persistence",
+      "mitre_attack": ["T1547.001"],
+      "logic": {
+        "all": [
+          {"field": "category", "equals": "startup_item"},
+          {"field": "path", "regex": "(?i)(startup|\\.lnk$|\\.exe$|\\.ps1$|\\.vbs$|\\.js$)"}
+        ]
+      },
+      "claim": "A startup folder autorun item was observed on {host}.",
+      "recommended_action": "Review the startup item target and preserve shortcut metadata before any cleanup action."
+    },
+    {
+      "id": "WIN-DEFENDER-DETECTION",
+      "name": "Defender malware detection event",
+      "severity": "high",
+      "confidence_base": "high",
+      "category": "impact",
+      "mitre_attack": [],
+      "logic": {"field": "category", "equals": "malware_detection"},
+      "claim": "Microsoft Defender threat telemetry was present on {host}.",
+      "recommended_action": "Review Defender history on the host and confirm whether related files, accounts, and network events align with the alert."
+    },
+    {
+      "id": "WIN-LOG-CLEARED",
+      "name": "Security log cleared",
+      "severity": "high",
+      "confidence_base": "high",
+      "category": "evidence_gaps",
+      "mitre_attack": ["T1070.001"],
+      "logic": {
+        "all": [
+          {"field": "category", "equals": "log_cleared"},
+          {"field": "event_id", "equals": 1102}
+        ]
+      },
+      "claim": "A Windows Security log clear event was observed on {host}.",
+      "recommended_action": "Preserve remaining event logs and escalate because log clearing can remove critical forensic context."
+    },
+    {
+      "id": "WIN-USER-CREATED",
+      "name": "New user account created or enabled",
+      "severity": "medium",
+      "confidence_base": "medium",
+      "category": "privilege_or_credential_risk",
+      "mitre_attack": ["T1136"],
+      "logic": {
+        "all": [
+          {"field": "category", "equals": "account_change"},
+          {"field": "event_id", "in": [4720, 4722]}
+        ]
+      },
+      "claim": "Account creation or enablement was observed on {host}.",
+      "recommended_action": "Confirm the account change with an authorized administrator and review adjacent logon activity."
+    },
+    {
+      "id": "WIN-ADMIN-GROUP-ADD",
+      "name": "User added to Administrators or privileged group",
+      "severity": "high",
+      "confidence_base": "medium",
+      "category": "privilege_or_credential_risk",
+      "mitre_attack": ["T1098"],
+      "logic": {
+        "all": [
+          {"field": "category", "equals": "account_change"},
+          {"field": "event_id", "in": [4728, 4732]},
+          {"field": "raw.fields.GroupName", "regex": "(?i)(administrators|domain admins|enterprise admins)"}
+        ]
+      },
+      "claim": "A principal was added to a privileged group on {host}.",
+      "recommended_action": "Validate the change ticket or business reason and review the affected account for suspicious sign-ins."
+    },
+    {
+      "id": "WIN-REMOTE-LOGON",
+      "name": "Remote logon indicator",
+      "severity": "medium",
+      "confidence_base": "low",
+      "category": "lateral_movement",
+      "mitre_attack": ["T1021"],
+      "logic": {
+        "all": [
+          {"field": "category", "equals": "logon"},
+          {"field": "event_id", "equals": 4624},
+          {"field": "raw.fields.LogonType", "regex": "^(3|10)$"},
+          {"field": "remote_ip", "exists": true}
+        ]
+      },
+      "claim": "A remote logon was observed on {host}.",
+      "recommended_action": "Compare the source IP and account with expected remote access activity."
+    },
+    {
+      "id": "WIN-NET-SCRIPT",
+      "name": "Network connection from script or interpreter process",
+      "severity": "medium",
+      "confidence_base": "medium",
+      "category": "lateral_movement",
+      "mitre_attack": ["T1071"],
+      "logic": {
+        "all": [
+          {"field": "category", "equals": "network_connection"},
+          {"field": "process", "regex": "(?i)(powershell|pwsh|cmd|wscript|cscript|mshta|rundll32|regsvr32|bitsadmin|certutil)\\.exe$"},
+          {"field": "remote_ip", "exists": true}
+        ]
+      },
+      "claim": "A script or interpreter process made a network connection on {host}.",
+      "recommended_action": "Review the destination, process command line, and host firewall/proxy logs for supporting evidence."
+    },
+    {
+      "id": "WIN-DNS-SCRIPT",
+      "name": "DNS query from script or interpreter process",
+      "severity": "medium",
+      "confidence_base": "medium",
+      "category": "lateral_movement",
+      "mitre_attack": ["T1071.004"],
+      "logic": {
+        "all": [
+          {"field": "category", "equals": "dns_query"},
+          {"field": "process", "regex": "(?i)(powershell|pwsh|cmd|wscript|cscript|mshta|rundll32|regsvr32|bitsadmin|certutil)\\.exe$"},
+          {"field": "domain", "exists": true}
+        ]
+      },
+      "claim": "A script or interpreter process made a DNS query on {host}.",
+      "recommended_action": "Review the queried domain in local DNS/proxy logs without uploading client evidence to cloud reputation services."
+    },
+    {
+      "id": "WIN-LOCAL-IOC-HASH",
+      "name": "Local IOC hash match",
+      "severity": "high",
+      "confidence_base": "high",
+      "category": "execution",
+      "mitre_attack": ["T1204"],
+      "logic": {
+        "all": [
+          {"field": "file_hash", "equals": "7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f"},
+          {"field": "path", "exists": true}
+        ]
+      },
+      "claim": "A file hash matching the bundled local demo IOC list was observed on {host}.",
+      "recommended_action": "Use only local approved IOC sources; preserve matching files through normal forensic processes if authorized."
+    },
+    {
+      "id": "WIN-DOUBLE-EXT",
+      "name": "Suspicious double-extension filename",
+      "severity": "medium",
+      "confidence_base": "medium",
+      "category": "initial_access",
+      "mitre_attack": ["T1204"],
+      "logic": {
+        "all": [
+          {"field": "path", "regex": "(?i)\\.(pdf|doc|docx|xls|xlsx|jpg|png|txt)\\.(exe|scr|js|vbs|bat|cmd|ps1|hta)$"}
+        ]
+      },
+      "claim": "A filename using a suspicious double extension was observed on {host}.",
+      "recommended_action": "Confirm whether the file came from email, web download, or removable media and compare its hash across hosts."
+    },
+    {
+      "id": "WIN-ARCHIVE-STAGING",
+      "name": "Suspicious archive or staging tool usage",
+      "severity": "medium",
+      "confidence_base": "low",
+      "category": "data_access_or_exfiltration_risk",
+      "mitre_attack": ["T1560"],
+      "logic": {
+        "all": [
+          {"field": "category", "equals": "process_execution"},
+          {"field": "command_line_redacted", "regex": "(?i)(7z\\.exe|rar\\.exe|winrar\\.exe|compress-archive|rclone\\.exe)"}
+        ]
+      },
+      "claim": "Archive or staging tool usage was observed on {host}.",
+      "recommended_action": "Review file server and endpoint activity to determine whether the archive action was expected."
+    },
+    {
+      "id": "WIN-DEFENDER-CONFIG",
+      "name": "Defender configuration changed",
+      "severity": "medium",
+      "confidence_base": "medium",
+      "category": "evidence_gaps",
+      "mitre_attack": ["T1562.001"],
+      "logic": {"field": "category", "equals": "defender_config_change"},
+      "claim": "A Defender configuration change event was observed on {host}.",
+      "recommended_action": "Review who changed Defender configuration and whether the change was authorized."
+    },
+    {
+      "id": "WIN-WMI-PERSISTENCE",
+      "name": "WMI persistence indicator",
+      "severity": "high",
+      "confidence_base": "medium",
+      "category": "persistence",
+      "mitre_attack": ["T1546.003"],
+      "logic": {"field": "category", "equals": "wmi_persistence"},
+      "claim": "A WMI persistence-related event was observed on {host}.",
+      "recommended_action": "Preserve WMI Activity logs and inspect filters, consumers, and bindings offline."
+    },
+    {
+      "id": "WIN-LSASS-ACCESS",
+      "name": "LSASS process access credential-risk indicator",
+      "severity": "high",
+      "confidence_base": "medium",
+      "category": "privilege_or_credential_risk",
+      "mitre_attack": ["T1003.001"],
+      "logic": {
+        "all": [
+          {"field": "category", "equals": "process_access"},
+          {"field": "raw.fields.TargetImage", "regex": "(?i)\\\\lsass\\.exe$"}
+        ]
+      },
+      "claim": "A process access event targeting LSASS was observed on {host}.",
+      "recommended_action": "Treat this as a credential-access risk indicator, preserve Sysmon and security logs, and have an authorized responder review the source process."
+    }
+  ]
+}

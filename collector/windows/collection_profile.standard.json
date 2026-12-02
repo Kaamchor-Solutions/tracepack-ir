@@ -1,0 +1,22 @@
+{
+  "name": "standard",
+  "days_back": 14,
+  "event_limit_per_log": 3000,
+  "collect_evtx": true,
+  "collect_prefetch_metadata": true,
+  "collect_installed_programs": true,
+  "collect_dns_cache": true,
+  "hash_size_limit_mb": 25,
+  "max_file_hashes": 250,
+  "high_risk_paths": [
+    "%USERPROFILE%\\Downloads",
+    "%USERPROFILE%\\Desktop",
+    "%TEMP%",
+    "%APPDATA%",
+    "%LOCALAPPDATA%\\Temp",
+    "%PUBLIC%",
+    "%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup",
+    "%PROGRAMDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup"
+  ],
+  "hash_extensions": [".exe", ".dll", ".ps1", ".bat", ".cmd", ".vbs", ".js", ".hta", ".scr", ".lnk", ".msi"]
+}

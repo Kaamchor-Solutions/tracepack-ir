@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "user_writable_markers": [
+    "\\Users\\",
+    "\\Downloads\\",
+    "\\Desktop\\",
+    "\\AppData\\",
+    "\\Temp\\",
+    "\\ProgramData\\",
+    "\\Public\\",
+    "\\$Recycle.Bin\\",
+    "\\Start Menu\\Programs\\Startup\\"
+  ],
+  "notes": "Used by deterministic detectors as transparent path risk context."
+}

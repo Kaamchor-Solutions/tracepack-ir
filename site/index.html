@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TracePack IR Report DEMO-001</title>
+<style>body{font-family:Arial,sans-serif;margin:2rem;line-height:1.45;color:#202124;background:#fff}header{border-bottom:2px solid #202124;margin-bottom:1rem}h1,h2{letter-spacing:0} .warn{background:#fff3cd;border:1px solid #ffe08a;padding:.75rem}table{border-collapse:collapse;width:100%;margin:1rem 0} th,td{border:1px solid #ccc;padding:.45rem;text-align:left;vertical-align:top}.sev-critical,.sev-high{font-weight:bold;color:#8b0000}.sev-medium{font-weight:bold;color:#8a5a00}.sev-low,.sev-info{color:#444}code{white-space:pre-wrap;word-break:break-word}</style></head><body>
+<header><h1>TracePack IR Final Report</h1>
+<p><strong>Case ID:</strong> DEMO-001<br>
+<strong>Generated UTC:</strong> 2026-12-02T15:33:17Z</p></header>
+<p class="warn">Authorized-use, report-only software. TracePack IR does not clean, delete, quarantine, or remediate systems.</p>
+<h2>Executive Summary</h2>
+<p>TracePack IR found 26 evidence-backed findings, including 16 high or critical items on LT-LAPTOP-07 involving EXAMPLE\alice. Overall severity is high. Human review is required before acting on the report.</p>
+<h2>Confirmed, Likely, and Unknown</h2>
+<h3>Confirmed from supplied evidence</h3>
+<ul>
+<li>Local IOC hash match: A file hash matching the bundled local demo IOC list was observed on LT-LAPTOP-07.</li>
+<li>Same suspicious hash appears on multiple hosts: The same hash was observed across 2 hosts.</li>
+<li>PowerShell encoded command: Encoded PowerShell execution was observed on LT-LAPTOP-07.</li>
+<li>Defender malware detection event: Microsoft Defender threat telemetry was present on LT-LAPTOP-07.</li>
+<li>Local IOC hash match: A file hash matching the bundled local demo IOC list was observed on LT-FILESRV-01.</li>
+<li>Suspicious double-extension filename: A filename using a suspicious double extension was observed on LT-LAPTOP-07.</li>
+<li>Evidence gap or missing log source: Evidence gaps were noted for LT-LAPTOP-07: Provided event summaries cover less than 24 hours of observed activity.</li>
+<li>Evidence gap or missing log source: Evidence gaps were noted for LT-FILESRV-01: Sysmon evidence was not present. Sysmon log not present in synthetic server fixture. No process command-line values were present in process execution summaries. Provided event summaries cover less than 24 hours of observed activity.</li>
+</ul>
+<h3>Likely or requires human confirmation</h3>
+<ul>
+<li>WMI persistence indicator: A WMI persistence-related event was observed on LT-LAPTOP-07.</li>
+<li>Suspicious child process launched from user or email context: A suspicious parent-child process chain was observed on LT-LAPTOP-07.</li>
+<li>PowerShell download or transfer arguments: PowerShell transfer-oriented command arguments were observed on LT-LAPTOP-07.</li>
+<li>Scheduled task points to a user-writable path: A scheduled task referencing a user-writable path was observed on LT-LAPTOP-07.</li>
+<li>Registry Run or RunOnce persistence under user-writable path: Registry Run/RunOnce persistence referencing a user-writable path was observed on LT-LAPTOP-07.</li>
+<li>Startup folder executable or shortcut: A startup folder autorun item was observed on LT-LAPTOP-07.</li>
+<li>Service binary path under user-writable location: A Windows service references a user-writable binary path on LT-LAPTOP-07.</li>
+<li>LSASS process access credential-risk indicator: A process access event targeting LSASS was observed on LT-LAPTOP-07.</li>
+<li>User added to Administrators or privileged group: A principal was added to a privileged group on LT-LAPTOP-07.</li>
+<li>Mailbox rule, forwarding, or permission change in cloud audit logs: 2 mailbox rule, forwarding, or permission change event(s) were imported from cloud audit logs.</li>
+</ul>
+<h3>Unknown or not proven by this evidence</h3>
+<ul>
+<li>TracePack IR cannot prove that a system is clean from the supplied evidence alone.</li>
+<li>Whether data left the environment is unknown unless supported by file server, proxy, firewall, VPN, or cloud audit logs.</li>
+<li>Evidence gaps were detected; conclusions for affected hosts should be treated as incomplete.</li>
+</ul>
+<ul>
+<li><strong>Overall Severity:</strong> high</li>
+<li><strong>Overall Confidence:</strong> high</li>
+<li><strong>First Observed Activity Utc:</strong> 2026-04-28T04:40:00Z</li>
+<li><strong>Likely Initial Host:</strong> LT-LAPTOP-07</li>
+<li><strong>Likely Initial User:</strong> EXAMPLE\alice</li>
+<li><strong>Current Status:</strong> unknown / active indicators not assessed / persistence may be present</li>
+</ul>
+<h2>Systems Examined</h2><ul>
+<li>LT-FILESRV-01</li>
+<li>LT-LAPTOP-07</li>
+</ul>
+<h2>Findings</h2>
+<table><thead><tr><th>ID</th><th>Severity</th><th>Confidence</th><th>Title</th><th>Claim</th><th>Evidence IDs</th></tr></thead><tbody>
+<tr><td>F-5e87e06c05c343e3</td><td class="sev-high">high</td><td>medium</td><td>WMI persistence indicator</td><td>A WMI persistence-related event was observed on LT-LAPTOP-07.</td><td><code>da0ea4e7ca949efe80b581a1fb5c4be0a562e901decc49719fd9b45e4ba36d56, d67ce46bd7556d3ad059538c7559053ebb2ddfcea2c59ddcbdbaaf4c94277eee, e9906679522a829864c05b74b14e2912a7b56d63d3779e25b12a532a49ffa5c2</code></td></tr>
+<tr><td>F-664d6870b4184c89</td><td class="sev-high">high</td><td>high</td><td>Local IOC hash match</td><td>A file hash matching the bundled local demo IOC list was observed on LT-LAPTOP-07.</td><td><code>7effae204c1110414ad0d30d12a9eb977d0d80af5ac8c97a9f6c91b476ad3673, 87ad0f057bb4afd0ce9ad0d65f371b054a43935023a8fb0b7f902234fd3ab6f1, 1500fb11a47cf0d0010ce2698ab4293c918f3b279719673a0545f5e1b174eb65</code></td></tr>
+<tr><td>F-f4395a06ecd7a0e7</td><td class="sev-high">high</td><td>high</td><td>Same suspicious hash appears on multiple hosts</td><td>The same hash was observed across 2 hosts.</td><td><code>7effae204c1110414ad0d30d12a9eb977d0d80af5ac8c97a9f6c91b476ad3673, 87ad0f057bb4afd0ce9ad0d65f371b054a43935023a8fb0b7f902234fd3ab6f1, 1500fb11a47cf0d0010ce2698ab4293c918f3b279719673a0545f5e1b174eb65, f257a072ac65796b80f77adaa62917c40b9e53278ddc36330c64a912389a755c, 3372e6b9379388679bf7e8b14957defac52de86cb43f870a0e83a8a55969a293</code></td></tr>
+<tr><td>F-c0f71b22860bcc92</td><td class="sev-high">high</td><td>high</td><td>PowerShell encoded command</td><td>Encoded PowerShell execution was observed on LT-LAPTOP-07.</td><td><code>0544a27965d93bcdcec8453247842b7e1105a156e98d476440aa1f319f8d131f</code></td></tr>
+<tr><td>F-607f2ae5886fc2d5</td><td class="sev-high">high</td><td>medium</td><td>Suspicious child process launched from user or email context</td><td>A suspicious parent-child process chain was observed on LT-LAPTOP-07.</td><td><code>0544a27965d93bcdcec8453247842b7e1105a156e98d476440aa1f319f8d131f, 9da2dd7d97e3fb894fd010c892d475506dba3a807e4eb24f5195187229dfe7a3</code></td></tr>
+<tr><td>F-f0048af5962cf713</td><td class="sev-high">high</td><td>medium</td><td>PowerShell download or transfer arguments</td><td>PowerShell transfer-oriented command arguments were observed on LT-LAPTOP-07.</td><td><code>9da2dd7d97e3fb894fd010c892d475506dba3a807e4eb24f5195187229dfe7a3</code></td></tr>
+<tr><td>F-12758e62a74acaa8</td><td class="sev-high">high</td><td>medium</td><td>Scheduled task points to a user-writable path</td><td>A scheduled task referencing a user-writable path was observed on LT-LAPTOP-07.</td><td><code>3877d817f3b9f1bc9ae436ee0c88e6b1083047a4fa1f3de0e2b95d83f198b3d3</code></td></tr>
+<tr><td>F-381f3f7a0d74e9dc</td><td class="sev-high">high</td><td>medium</td><td>Registry Run or RunOnce persistence under user-writable path</td><td>Registry Run/RunOnce persistence referencing a user-writable path was observed on LT-LAPTOP-07.</td><td><code>9839f9d550c3bf09e1146dadc53876c5c139038e323f2c8f590d95decba5b244</code></td></tr>
+<tr><td>F-702ef4dd3edc99e6</td><td class="sev-high">high</td><td>medium</td><td>Startup folder executable or shortcut</td><td>A startup folder autorun item was observed on LT-LAPTOP-07.</td><td><code>b5fe9565c3b9390b59bd142836df6cf5be5e5032535e7327f998bd1b2fe3192d</code></td></tr>
+<tr><td>F-40f675c0b789b066</td><td class="sev-high">high</td><td>medium</td><td>Service binary path under user-writable location</td><td>A Windows service references a user-writable binary path on LT-LAPTOP-07.</td><td><code>32e49377152e95f20ab09122ae889f6c7b4178d6b16138a916921f4a27257d34</code></td></tr>
+<tr><td>F-21eacb4724a8e24b</td><td class="sev-high">high</td><td>medium</td><td>LSASS process access credential-risk indicator</td><td>A process access event targeting LSASS was observed on LT-LAPTOP-07.</td><td><code>89f84f93bc34f6b2d9f1bd0f2e50b9875e144ed91a2951bd7a6b7e4a0dd6f715</code></td></tr>
+<tr><td>F-7685120d77fb279a</td><td class="sev-high">high</td><td>high</td><td>Defender malware detection event</td><td>Microsoft Defender threat telemetry was present on LT-LAPTOP-07.</td><td><code>1500fb11a47cf0d0010ce2698ab4293c918f3b279719673a0545f5e1b174eb65, f257a072ac65796b80f77adaa62917c40b9e53278ddc36330c64a912389a755c</code></td></tr>
+<tr><td>F-8da9d3d5bd134e4d</td><td class="sev-high">high</td><td>medium</td><td>User added to Administrators or privileged group</td><td>A principal was added to a privileged group on LT-LAPTOP-07.</td><td><code>5f76f150a491ab3d96e8915be479a52d1f8dc1b10010c3202ee1a335eb9b4a91</code></td></tr>
+<tr><td>F-64fa250599255bdc</td><td class="sev-high">high</td><td>high</td><td>Local IOC hash match</td><td>A file hash matching the bundled local demo IOC list was observed on LT-FILESRV-01.</td><td><code>3372e6b9379388679bf7e8b14957defac52de86cb43f870a0e83a8a55969a293</code></td></tr>
+<tr><td>F-2f583084b4da58f5</td><td class="sev-high">high</td><td>medium</td><td>Mailbox rule, forwarding, or permission change in cloud audit logs</td><td>2 mailbox rule, forwarding, or permission change event(s) were imported from cloud audit logs.</td><td><code>7167bdea92d54fbacb065e72ccea6dd57b12c2b2fd26ee518010ffd0ebca65fd, 4f922ff3871d29c0ce75dfc2c7a0fa90c775841467913da20031947dbbc4b162</code></td></tr>
+<tr><td>F-f497cd2e99fc7e0e</td><td class="sev-high">high</td><td>medium</td><td>Potential customer exposure from outbound cloud email</td><td>2 external recipient(s) were observed in outbound cloud email from 1 account(s); 3 row(s) contained payment or invoice language.</td><td><code>82144f4b468b8559c40d5a2c79686fa30811c819815aa70002138bdb294c4a51, 96d63978d692d6703455d0190dd14c5b34fedc510ca4f138a14603be80cfa63b, 8c54791d0f0dda0ce268579daf9b0e02edf5f554fbf6b38eba530be784f1717b</code></td></tr>
+<tr><td>F-98feb3c042d51fd3</td><td class="sev-medium">medium</td><td>high</td><td>Suspicious double-extension filename</td><td>A filename using a suspicious double extension was observed on LT-LAPTOP-07.</td><td><code>7effae204c1110414ad0d30d12a9eb977d0d80af5ac8c97a9f6c91b476ad3673, 0f5ed5735de908c0d549f2d4e7a418d904d39a3b7453ce325c14773039e202cb, eca8890955be5051df491345bb34f4aedf39d41cc6c0631868b500c2a715291e, 1500fb11a47cf0d0010ce2698ab4293c918f3b279719673a0545f5e1b174eb65</code></td></tr>
+<tr><td>F-963cb0004b646a2a</td><td class="sev-medium">medium</td><td>medium</td><td>Executable or script observed in user-writable path</td><td>A process execution path under a user-writable location was observed on LT-LAPTOP-07.</td><td><code>eca8890955be5051df491345bb34f4aedf39d41cc6c0631868b500c2a715291e</code></td></tr>
+<tr><td>F-b23ae1f938cde1e0</td><td class="sev-medium">medium</td><td>medium</td><td>Network connection from script or interpreter process</td><td>A script or interpreter process made a network connection on LT-LAPTOP-07.</td><td><code>eab53a6ca25c52a04e4088c453f6f33aa0d2621d61bc68d7206d4fc6c7f36041, 233397305852a8aa24582d3382b2a5d4ef0a064afaf67e522eed8154e5c18d45</code></td></tr>
+<tr><td>F-89150a81e806f347</td><td class="sev-medium">medium</td><td>medium</td><td>DNS query from script or interpreter process</td><td>A script or interpreter process made a DNS query on LT-LAPTOP-07.</td><td><code>37b8ae81900753e7f7d42982d761e641f314387f41011e6c32efd4c5626b8f5b</code></td></tr>
+<tr><td>F-4611b01584638f28</td><td class="sev-medium">medium</td><td>medium</td><td>Multiple failed logons followed by success</td><td>4 failed logon events for EXAMPLE\alice were followed by a successful logon on LT-LAPTOP-07.</td><td><code>545eab4250ac8473067639b8f0c538d2dcea9ba960945884b45cd29e1c96d744, d0610e0a26bea1673165c570071b0cc7097fb262e2f8be902aa1d275ce77d06f, 70a212eff98f39110479a335fbab16106380b0432effea01063196d0289a9e93, 54ae4a1df32a750fb8c3aa6ea7e0c6d7e649d47c7e7ac406b95c51e1cc47c1aa, d76ff40d26b6dea3f557750643fc1f2991026566aaa05179fc5f0ad9898d97a9</code></td></tr>
+<tr><td>F-31c547e759dff674</td><td class="sev-medium">medium</td><td>low</td><td>Remote logon indicator</td><td>A remote logon was observed on LT-LAPTOP-07.</td><td><code>d76ff40d26b6dea3f557750643fc1f2991026566aaa05179fc5f0ad9898d97a9</code></td></tr>
+<tr><td>F-8c28d8c220708f6c</td><td class="sev-medium">medium</td><td>low</td><td>Remote logon indicator</td><td>A remote logon was observed on LT-FILESRV-01.</td><td><code>e7d141415dd5f4301797de0bdc0d2a8e6ffaf80e04a4e8788361774aa06170d1</code></td></tr>
+<tr><td>F-cb297e141553488b</td><td class="sev-medium">medium</td><td>low</td><td>Elevated file share access volume</td><td>7 file share access events were observed for EXAMPLE\alice on LT-FILESRV-01.</td><td><code>1faf6991ec0bbb5bd6a32f47d41d6a74ad887da489f1512b6606202b191fc46c, b3174b4ee5027200c3ba95526172f5bdf7948173b9db0131bfa92fd501d31b43, 7d28eba64e5656d1251c448e7ec68c4b433bea94285d5c4306281eb285bb8f5f, 555b37a3a7f7bab1bdc5b229647c85653f8c09572550f2420e8e11331d8109fa, 0ead41c836b6d0a10999802d5d16af325a0535e7b1dfb62191d276d73a842fd4, 595234ea475c50859a8c1e8939a0450798149d1425c5c9e5472e2536f9395b71, 534df15de5d5cb2033c9df41d80b29587a2d83042077724b1da72617fb6d5612</code></td></tr>
+<tr><td>F-9b1c1682147edd39</td><td class="sev-info">info</td><td>high</td><td>Evidence gap or missing log source</td><td>Evidence gaps were noted for LT-LAPTOP-07: Provided event summaries cover less than 24 hours of observed activity.</td><td><code>b22133beeb0785a3c2976f8a4c031461b4343a152a673712a5304c7630e22632</code></td></tr>
+<tr><td>F-1a4bc49fe28d55a2</td><td class="sev-info">info</td><td>high</td><td>Evidence gap or missing log source</td><td>Evidence gaps were noted for LT-FILESRV-01: Sysmon evidence was not present. Sysmon log not present in synthetic server fixture. No process command-line values were present in process execution summaries. Provided event summaries cover less than 24 hours of observed activity.</td><td><code>607c0e3335a6ca538a9842dcb9cc8071791cc0e08e497a2f8486092b3fdd9dd0</code></td></tr>
+</tbody></table>
+<h2>Recommended Immediate Actions</h2><ul>
+<li>Preserve the collected evidence and keep a copy of the chain-of-custody file.</li>
+<li>Have an authorized responder review high and critical findings before making business decisions.</li>
+<li>Treat hosts with persistence indicators as high priority for containment by the client&#x27;s incident lead.</li>
+<li>Review affected account sign-ins and reset credentials through normal administrative processes if authorized.</li>
+<li>Preserve file server, firewall, VPN, and proxy logs before retention windows expire.</li>
+<li>Use customer_exposure.csv to confirm affected external recipients and notify them through a verified non-email channel.</li>
+<li>Preserve and review mailbox forwarding, inbox rules, delegates, and send-as permissions before cleanup.</li>
+</ul>
+<h2>Customer Exposure Matrix</h2>
+<p>2 external recipient(s), 3 outbound row(s), 3 payment-themed row(s). See customer_exposure.csv for the full recipient list.</p>
+<table><thead><tr><th>Time UTC</th><th>Account</th><th>External Recipient</th><th>Subject</th><th>Risk Flags</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>2026-04-28T05:27:00Z</td><td>accounts@lawfirm.example</td><td>client1@example.net</td><td>Updated wire payment instructions for settlement</td><td>external_recipient_candidate;payment_language</td><td><code>cloud_exports/m365_unified_audit_accounts.csv:3</code></td></tr>
+<tr><td>2026-04-28T05:30:00Z</td><td>accounts@lawfirm.example</td><td>client1@example.net</td><td>Updated wire payment instructions for settlement</td><td>external_recipient_candidate;payment_language</td><td><code>cloud_exports/m365_message_trace_accounts.csv:2</code></td></tr>
+<tr><td>2026-04-28T05:32:00Z</td><td>accounts@lawfirm.example</td><td>client2@example.org</td><td>Retainer invoice payment details</td><td>external_recipient_candidate;payment_language</td><td><code>cloud_exports/m365_message_trace_accounts.csv:3</code></td></tr>
+</tbody></table>
+<h2>Attack Story</h2>
+<h3>Initial Access</h3>
+<ul>
+<li>Suspicious child process launched from user or email context: A suspicious parent-child process chain was observed on LT-LAPTOP-07.</li>
+<li>Suspicious double-extension filename: A filename using a suspicious double extension was observed on LT-LAPTOP-07.</li>
+</ul>
+<h3>Execution</h3>
+<ul>
+<li>Local IOC hash match: A file hash matching the bundled local demo IOC list was observed on LT-LAPTOP-07.</li>
+<li>PowerShell encoded command: Encoded PowerShell execution was observed on LT-LAPTOP-07.</li>
+<li>PowerShell download or transfer arguments: PowerShell transfer-oriented command arguments were observed on LT-LAPTOP-07.</li>
+<li>Local IOC hash match: A file hash matching the bundled local demo IOC list was observed on LT-FILESRV-01.</li>
+<li>Executable or script observed in user-writable path: A process execution path under a user-writable location was observed on LT-LAPTOP-07.</li>
+</ul>
+<h3>Persistence</h3>
+<ul>
+<li>WMI persistence indicator: A WMI persistence-related event was observed on LT-LAPTOP-07.</li>
+<li>Scheduled task points to a user-writable path: A scheduled task referencing a user-writable path was observed on LT-LAPTOP-07.</li>
+<li>Registry Run or RunOnce persistence under user-writable path: Registry Run/RunOnce persistence referencing a user-writable path was observed on LT-LAPTOP-07.</li>
+<li>Startup folder executable or shortcut: A startup folder autorun item was observed on LT-LAPTOP-07.</li>
+<li>Service binary path under user-writable location: A Windows service references a user-writable binary path on LT-LAPTOP-07.</li>
+<li>Mailbox rule, forwarding, or permission change in cloud audit logs: 2 mailbox rule, forwarding, or permission change event(s) were imported from cloud audit logs.</li>
+</ul>
+<h3>Privilege Or Credential Risk</h3>
+<ul>
+<li>LSASS process access credential-risk indicator: A process access event targeting LSASS was observed on LT-LAPTOP-07.</li>
+<li>User added to Administrators or privileged group: A principal was added to a privileged group on LT-LAPTOP-07.</li>
+<li>Multiple failed logons followed by success: 4 failed logon events for EXAMPLE\alice were followed by a successful logon on LT-LAPTOP-07.</li>
+</ul>
+<h3>Lateral Movement</h3>
+<ul>
+<li>Same suspicious hash appears on multiple hosts: The same hash was observed across 2 hosts.</li>
+<li>Network connection from script or interpreter process: A script or interpreter process made a network connection on LT-LAPTOP-07.</li>
+<li>DNS query from script or interpreter process: A script or interpreter process made a DNS query on LT-LAPTOP-07.</li>
+<li>Remote logon indicator: A remote logon was observed on LT-LAPTOP-07.</li>
+<li>Remote logon indicator: A remote logon was observed on LT-FILESRV-01.</li>
+</ul>
+<h3>Data Access Or Exfiltration Risk</h3>
+<ul>
+<li>Potential customer exposure from outbound cloud email: 2 external recipient(s) were observed in outbound cloud email from 1 account(s); 3 row(s) contained payment or invoice language.</li>
+<li>Elevated file share access volume: 7 file share access events were observed for EXAMPLE\alice on LT-FILESRV-01.</li>
+</ul>
+<h3>Impact</h3>
+<ul>
+<li>Defender malware detection event: Microsoft Defender threat telemetry was present on LT-LAPTOP-07.</li>
+</ul>
+<h3>Evidence Gaps</h3>
+<ul>
+<li>Evidence gap or missing log source: Evidence gaps were noted for LT-LAPTOP-07: Provided event summaries cover less than 24 hours of observed activity.</li>
+<li>Evidence gap or missing log source: Evidence gaps were noted for LT-FILESRV-01: Sysmon evidence was not present. Sysmon log not present in synthetic server fixture. No process command-line values were present in process execution summaries. Provided event summaries cover less than 24 hours of observed activity.</li>
+</ul>
+<h2>Limitations</h2><ul>
+<li>TracePack IR is report-only. It does not remediate, delete, quarantine, or clean systems.</li>
+<li>The analyzer only evaluates supplied evidence and cannot prove absence of compromise.</li>
+<li>Data exfiltration cannot be confirmed without supporting endpoint, file server, proxy, firewall, or cloud audit logs.</li>
+<li>Cloud conclusions are limited to administrator-exported files supplied to the analyzer; TracePack IR does not sign in to Microsoft 365, Google Workspace, or other cloud services.</li>
+<li>Destroyed, disabled, or missing logs cannot be reconstructed by this tool.</li>
+<li>This report is not legal advice and should be reviewed by authorized counsel or DFIR professionals for privileged matters.</li>
+<li>Evidence gaps were detected and reduce confidence in conclusions for affected systems.</li>
+</ul>
+<h2>Chain of Custody</h2>
+<p>See chain_of_custody.json for source bundle and output hashes.</p>
+</body></html>

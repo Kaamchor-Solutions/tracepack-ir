@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TracePack IR Evidence Manifest",
+  "type": "object",
+  "required": ["schema_version", "tool_name", "case_id", "collection_id", "hostname", "files"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "tool_name": {"type": "string"},
+    "collector_version": {"type": "string"},
+    "case_id": {"type": "string"},
+    "collection_id": {"type": "string"},
+    "hostname": {"type": "string"},
+    "fqdn": {"type": "string"},
+    "profiles": {"type": "array", "items": {"type": "string"}},
+    "collection_started_utc": {"type": "string"},
+    "collection_finished_utc": {"type": "string"},
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256", "size_bytes", "collected"],
+        "properties": {
+          "path": {"type": "string"},
+          "sha256": {"type": "string"},
+          "size_bytes": {"type": "integer"},
+          "collected": {"type": "boolean"},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "warnings": {"type": "array"},
+    "errors": {"type": "array"},
+    "privacy_mode": {"type": "string"}
+  }
+}

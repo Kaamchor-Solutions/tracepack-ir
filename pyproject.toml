@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tracepack-ir"
+version = "0.1.0"
+description = "Offline, USB-deliverable Windows incident-response triage kit for authorized use."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Kaamchor Solutions"}]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+tracepack = "tracepack.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "analyzer"}
+
+[tool.setuptools.packages.find]
+where = ["analyzer"]
+
+[tool.pytest.ini_options]
+pythonpath = ["analyzer", "."]
+testpaths = ["tests"]
+addopts = "-q"

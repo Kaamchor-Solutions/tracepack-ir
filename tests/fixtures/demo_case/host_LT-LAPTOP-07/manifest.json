@@ -1,0 +1,198 @@
+{
+  "case_id": "DEMO-001",
+  "collection_finished_utc": "2026-04-28T04:49:00Z",
+  "collection_id": "bb4fff7e30899199",
+  "collection_started_utc": "2026-04-28T04:40:00Z",
+  "collector_version": "0.1.0",
+  "errors": [],
+  "files": [
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "autoruns_summary.json",
+      "sha256": "1913c3606e67bfb3ebf359ac683359a9dec1ea153d29e2c278d6557ba14402a5",
+      "size_bytes": 352
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "defender_status.json",
+      "sha256": "efc7c1945a4c80380ce19f418224ada3e8ef8be8affb1c1c356985cd3834c078",
+      "size_bytes": 424
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "dns_cache.json",
+      "sha256": "888c4db072763d69e8cbff51592f16fbb64581fa307dedf17f37531650bd0d08",
+      "size_bytes": 198
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "event_summaries.jsonl",
+      "sha256": "43321b37fe6ece66cdbef074cb1c4808466cd4ac047611c7097126d651c2936f",
+      "size_bytes": 6318
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "exported_event_logs/Application.evtx",
+      "sha256": "ec4af1b1721e10337545d2e867ff62a9ceea6347ed9462a2a4d182ee837b9ef6",
+      "size_bytes": 45
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "exported_event_logs/Microsoft-Windows-PowerShell%4Operational.evtx",
+      "sha256": "ec4af1b1721e10337545d2e867ff62a9ceea6347ed9462a2a4d182ee837b9ef6",
+      "size_bytes": 45
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "exported_event_logs/Microsoft-Windows-Sysmon%4Operational.evtx.optional",
+      "sha256": "ec4af1b1721e10337545d2e867ff62a9ceea6347ed9462a2a4d182ee837b9ef6",
+      "size_bytes": 45
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "exported_event_logs/Microsoft-Windows-TaskScheduler%4Operational.evtx.optional",
+      "sha256": "ec4af1b1721e10337545d2e867ff62a9ceea6347ed9462a2a4d182ee837b9ef6",
+      "size_bytes": 45
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "exported_event_logs/Microsoft-Windows-Windows Defender%4Operational.evtx.optional",
+      "sha256": "ec4af1b1721e10337545d2e867ff62a9ceea6347ed9462a2a4d182ee837b9ef6",
+      "size_bytes": 45
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "exported_event_logs/Microsoft-Windows-WMI-Activity%4Operational.evtx.optional",
+      "sha256": "ec4af1b1721e10337545d2e867ff62a9ceea6347ed9462a2a4d182ee837b9ef6",
+      "size_bytes": 45
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "exported_event_logs/Security.evtx",
+      "sha256": "ec4af1b1721e10337545d2e867ff62a9ceea6347ed9462a2a4d182ee837b9ef6",
+      "size_bytes": 45
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "exported_event_logs/System.evtx",
+      "sha256": "ec4af1b1721e10337545d2e867ff62a9ceea6347ed9462a2a4d182ee837b9ef6",
+      "size_bytes": 45
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "file_hashes.jsonl",
+      "sha256": "55bcfdc5065cdedafdb0ab2eefdf414502105fe535f77fbdb84adbbcb17ac74b",
+      "size_bytes": 492
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "host_summary.json",
+      "sha256": "9617208a340f6e1ab9592a86bcefbb81242af372c8eb5540dbd5e6890e6a4e1a",
+      "size_bytes": 507
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "installed_programs.json",
+      "sha256": "6a2823b81aefd56c50f5a1d91da317bfa57a612ad9f6ff9cda07d2580b3c85a7",
+      "size_bytes": 143
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "network_connections.json",
+      "sha256": "7c7234f1feeed4554eb6baa0f6bafd9c06725397922b1123b352af3be0a2bd2e",
+      "size_bytes": 299
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "powershell_history_metadata.json",
+      "sha256": "02c54c9ccef2a1b5e72b6fdd3cb900794d2b0ca6fddc6328843d86f83f224db6",
+      "size_bytes": 113
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "prefetch_metadata.json",
+      "sha256": "c5a6157aabb8cc8f60970b9db6db592e7f756483c101be0acf4bc8ec3ba22163",
+      "size_bytes": 202
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "processes.json",
+      "sha256": "328fa5fc74e799135daff2980cb4720a77c163c5a47e3965bb34b48627df9fb0",
+      "size_bytes": 560
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "recent_file_metadata.jsonl",
+      "sha256": "fb10f9665eb0e7ef70b2a379d70c7c9e59afa7aa75f16881703004055ab8da6b",
+      "size_bytes": 185
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "registry_persistence.json",
+      "sha256": "96153742d8f9380b719c695e338f8ddbaaf6c4b9ad39810910230fe3d19b8079",
+      "size_bytes": 307
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "scheduled_tasks.json",
+      "sha256": "a2fbca169917f7ba4043740ac0dc623287ba3297eed0fea226f5084df9ca1784",
+      "size_bytes": 284
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "services.json",
+      "sha256": "a71abab774ebe1efb6ce4a89dbbf7e0a933fad6e79bda847674cb1cd11f1bfa4",
+      "size_bytes": 274
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "users_groups.json",
+      "sha256": "5b1eafb87c8793bae989892830f978c8054b895ad0888fdf6a0143cb8c239948",
+      "size_bytes": 221
+    },
+    {
+      "collected": true,
+      "notes": "synthetic demo evidence",
+      "path": "wmi_persistence.json",
+      "sha256": "907b824140fa3ae5c2d95a0028adc9645a09b49ed145b72ab0ac3e1806385b2c",
+      "size_bytes": 641
+    }
+  ],
+  "fqdn": "LT-LAPTOP-07.example.local",
+  "generated_at_utc": "2026-04-30T23:11:09Z",
+  "hostname": "LT-LAPTOP-07",
+  "is_admin": true,
+  "output_path": "tests\\fixtures\\demo_case\\host_LT-LAPTOP-07",
+  "privacy_mode": "metadata_first_no_file_content",
+  "profiles": [
+    "standard"
+  ],
+  "schema_version": "1.0",
+  "tool_name": "TracePack IR",
+  "username_running_collector": "synthetic-demo",
+  "warnings": []
+}

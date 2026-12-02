@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TracePack IR Normalized Event",
+  "type": "object",
+  "required": ["event_uid", "host", "source", "category", "raw_ref"],
+  "properties": {
+    "event_uid": {"type": "string"},
+    "timestamp_utc": {"type": ["string", "null"]},
+    "host": {"type": "string"},
+    "source": {"type": "string"},
+    "event_id": {},
+    "category": {"type": "string"},
+    "actor": {"type": ["string", "null"]},
+    "process": {"type": ["string", "null"]},
+    "parent_process": {"type": ["string", "null"]},
+    "command_line_redacted": {"type": ["string", "null"]},
+    "path": {"type": ["string", "null"]},
+    "remote_ip": {"type": ["string", "null"]},
+    "file_hash": {"type": ["string", "null"]},
+    "summary": {"type": "string"},
+    "raw_ref": {"type": "string"},
+    "tags": {"type": "array"}
+  }
+}

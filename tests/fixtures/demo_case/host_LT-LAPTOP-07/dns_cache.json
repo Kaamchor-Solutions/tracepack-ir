@@ -1,0 +1,12 @@
+{
+  "collected": true,
+  "entries": [
+    {
+      "Data": "203.0.113.10",
+      "Name": "update-check.example.com",
+      "Status": "Success",
+      "TimeToLive": 240,
+      "Type": "A"
+    }
+  ]
+}

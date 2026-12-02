@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "script_interpreters": [
+    "powershell.exe",
+    "pwsh.exe",
+    "cmd.exe",
+    "wscript.exe",
+    "cscript.exe",
+    "mshta.exe",
+    "rundll32.exe",
+    "regsvr32.exe",
+    "certutil.exe",
+    "bitsadmin.exe"
+  ],
+  "archive_or_staging_tools": [
+    "7z.exe",
+    "rar.exe",
+    "winrar.exe",
+    "rclone.exe"
+  ],
+  "local_demo_ioc_hashes": [
+    "7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f"
+  ]
+}

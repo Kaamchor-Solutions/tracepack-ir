@@ -1,0 +1,10 @@
+[
+  {
+    "created_utc": "2026-04-28T04:44:40Z",
+    "display_name": "Windows Update Helper Demo",
+    "name": "WinUpdateSvcDemo",
+    "path_name": "C:\\Users\\alice\\AppData\\Roaming\\Microsoft\\Windows\\svchost.exe",
+    "start_mode": "Auto",
+    "state": "Stopped"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "event_consumers": [
+    {
+      "CommandLineTemplate": "C:\\Users\\alice\\AppData\\Roaming\\Microsoft\\Windows\\svchost.exe --wmi",
+      "ExecutablePath": "C:\\Users\\alice\\AppData\\Roaming\\Microsoft\\Windows\\svchost.exe",
+      "Name": "TracePackDemoConsumer"
+    }
+  ],
+  "event_filters": [
+    {
+      "EventNamespace": "root\\cimv2",
+      "Name": "TracePackDemoFilter",
+      "Query": "SELECT * FROM __InstanceModificationEvent WITHIN 60 WHERE TargetInstance ISA 'Win32_LocalTime'"
+    }
+  ],
+  "filter_to_consumer_bindings": [
+    {
+      "Consumer": "TracePackDemoConsumer",
+      "Filter": "TracePackDemoFilter"
+    }
+  ]
+}

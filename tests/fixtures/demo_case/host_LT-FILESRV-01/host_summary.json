@@ -1,0 +1,22 @@
+{
+  "case_id": "DEMO-001",
+  "collection_finished_utc": "2026-04-28T06:08:00Z",
+  "collection_started_utc": "2026-04-28T06:00:00Z",
+  "collector_script_sha256": "synthetic",
+  "collector_version": "0.1.0",
+  "domain": "EXAMPLE",
+  "fqdn": "LT-FILESRV-01.example.local",
+  "host_id": "LT-FILESRV-01",
+  "hostname": "LT-FILESRV-01",
+  "is_admin": true,
+  "os": "Windows Server 2019",
+  "os_version": "10.0.17763",
+  "profiles": [
+    "server"
+  ],
+  "schema_version": "1.0",
+  "timezone": "UTC",
+  "warnings": [
+    "Sysmon log not present in synthetic server fixture."
+  ]
+}

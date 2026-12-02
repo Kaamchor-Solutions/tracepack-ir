@@ -1,0 +1,12 @@
+{
+  "connections": [
+    {
+      "process": "powershell.exe",
+      "process_path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "remote_ip": "203.0.113.10",
+      "remote_port": 443,
+      "state": "Established",
+      "timestamp_utc": "2026-04-28T04:45:10Z"
+    }
+  ]
+}

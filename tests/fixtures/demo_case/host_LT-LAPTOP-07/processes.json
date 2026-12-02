@@ -1,0 +1,16 @@
+[
+  {
+    "CommandLine": "powershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand SQBFAFgAIA==",
+    "ExecutablePath": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "Name": "powershell.exe",
+    "ParentProcessId": 1000,
+    "ProcessId": 4242
+  },
+  {
+    "CommandLine": "C:\\Users\\alice\\AppData\\Roaming\\Microsoft\\Windows\\svchost.exe --check",
+    "ExecutablePath": "C:\\Users\\alice\\AppData\\Roaming\\Microsoft\\Windows\\svchost.exe",
+    "Name": "svchost.exe",
+    "ParentProcessId": 4242,
+    "ProcessId": 4343
+  }
+]

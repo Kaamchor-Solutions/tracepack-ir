@@ -1,0 +1,11 @@
+{
+  "local_administrators": [
+    "Administrator"
+  ],
+  "users": [
+    {
+      "enabled": true,
+      "name": "alice"
+    }
+  ]
+}

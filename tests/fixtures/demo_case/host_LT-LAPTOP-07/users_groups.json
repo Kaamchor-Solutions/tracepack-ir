@@ -1,0 +1,16 @@
+{
+  "local_administrators": [
+    "Administrator",
+    "EXAMPLE\\svc_backup"
+  ],
+  "users": [
+    {
+      "enabled": true,
+      "name": "alice"
+    },
+    {
+      "enabled": true,
+      "name": "svc_backup"
+    }
+  ]
+}

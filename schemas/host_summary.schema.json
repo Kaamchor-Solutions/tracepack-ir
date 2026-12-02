@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TracePack IR Host Summary",
+  "type": "object",
+  "required": ["schema_version", "case_id", "hostname", "collection_started_utc", "collection_finished_utc", "collector_version"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "case_id": {"type": "string"},
+    "host_id": {"type": "string"},
+    "hostname": {"type": "string"},
+    "fqdn": {"type": "string"},
+    "domain": {"type": "string"},
+    "os": {"type": "string"},
+    "os_version": {"type": "string"},
+    "timezone": {"type": "string"},
+    "is_admin": {"type": "boolean"},
+    "profiles": {"type": "array"},
+    "warnings": {"type": "array"}
+  }
+}

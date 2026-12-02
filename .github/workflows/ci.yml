@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyzer:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    name: analyzer (py${{ matrix.python }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install --upgrade pip
+      - run: pip install -e '.[dev]'
+      - run: pytest
+      - run: tracepack demo --output out/
+      - run: test -s out/final_report.html
+      - run: tracepack validate --input tests/fixtures/demo_case
+      - run: make usb
+      - run: test -s dist/tracepack-ir-usb.zip
+
+  collector-lint:
+    runs-on: windows-latest
+    name: collector (PSScriptAnalyzer)
+    steps:
+      - uses: actions/checkout@v4
+      - name: Invoke-ScriptAnalyzer -Severity Error
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          $results = Invoke-ScriptAnalyzer -Path collector/windows/collect_windows.ps1 -Severity Error
+          $results | Format-Table -AutoSize | Out-String -Width 200 | Write-Host
+          if ($results) { throw "PSScriptAnalyzer found $($results.Count) error(s)" }
+      - name: Warnings (informational)
+        shell: pwsh
+        run: |
+          Invoke-ScriptAnalyzer -Path collector/windows/collect_windows.ps1 -Severity Warning |
+            Format-Table -AutoSize | Out-String -Width 200 | Write-Host

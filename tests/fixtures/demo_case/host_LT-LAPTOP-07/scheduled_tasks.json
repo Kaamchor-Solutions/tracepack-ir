@@ -1,0 +1,9 @@
+[
+  {
+    "action_arguments": "--check",
+    "action_path": "C:\\Users\\alice\\AppData\\Roaming\\Microsoft\\Windows\\svchost.exe",
+    "author": "EXAMPLE\\alice",
+    "created_utc": "2026-04-28T04:44:05Z",
+    "task_name": "\\Microsoft\\Windows\\Updater\\OneDrive Update Check"
+  }
+]

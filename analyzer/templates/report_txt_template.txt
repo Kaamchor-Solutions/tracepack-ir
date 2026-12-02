@@ -1,0 +1,4 @@
+TracePack IR Final Report
+=========================
+
+This template is retained for operator customization. The V1 report writer renders deterministic text directly from evidence-backed report data.
